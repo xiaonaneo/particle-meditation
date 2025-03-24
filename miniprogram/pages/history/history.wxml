@@ -1,0 +1,20 @@
+<!--history.wxml-->
+<navigation-bar title="历史记录" back="{{true}}" color="black" background="#FFF"></navigation-bar>
+<view class="container">
+  <view class="history-list">
+    <block wx:if="{{journalHistory.length > 0}}">
+      <view wx:for="{{journalHistory}}" wx:key="index" class="history-item">
+        <view class="history-header">
+          <text class="history-date">{{item.date}}</text>
+          <text class="history-duration">冥想时长: {{formatDuration(item.duration)}}</text>
+        </view>
+        <view class="history-content">
+          <text>{{item.content}}</text>
+        </view>
+      </view>
+    </block>
+    <view wx:else class="empty-history">
+      <text>暂无冥想记录</text>
+    </view>
+  </view>
+</view>

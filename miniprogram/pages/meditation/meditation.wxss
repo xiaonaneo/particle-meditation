@@ -1,0 +1,233 @@
+/**meditation.wxss**/
+page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f8f8f8;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx;
+  box-sizing: border-box;
+  height: 100%;
+}
+
+/* 智慧箴言区域 */
+.wisdom-box {
+  width: 90%;
+  background-color: #fff;
+  border-radius: 20rpx;
+  padding: 40rpx 50rpx;
+  margin-top: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+  box-sizing: border-box;
+}
+
+.wisdom-text {
+  font-family: "PingFang SC", sans-serif;
+  font-size: 32rpx;
+  color: #333;
+  line-height: 1.8;
+  text-align: justify;
+  letter-spacing: 1rpx;
+  display: block;
+  text-indent: 2em;
+}
+
+/* 冥想计时和粒子动效区域 */
+.meditation-area {
+  display: flex;
+  width: 90%;
+  justify-content: space-between;
+  margin-bottom: 40rpx;
+  margin-top: 10rpx;
+  padding: 10rpx 0;
+}
+
+/* 冥想计时区域 */
+.timer-box {
+  width: 45%;
+  background: linear-gradient(145deg, #ffffff, #f5f5f5);
+  border-radius: 50%;
+  aspect-ratio: 1/1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4rpx 15rpx rgba(0, 0, 0, 0.1), inset 0 1rpx 2rpx rgba(255, 255, 255, 0.5);
+  padding: 30rpx;
+  box-sizing: border-box;
+  position: relative;
+  touch-action: pan-x;
+  overflow: hidden;
+}
+
+.timer-text {
+  font-family: "PingFang SC", sans-serif;
+  font-size: 68rpx;
+  font-weight: 300;
+  color: #333;
+  text-align: center;
+  width: 100%;
+  letter-spacing: 2rpx;
+  text-shadow: 0 1rpx 2rpx rgba(0, 0, 0, 0.1);
+  margin: 0;
+  line-height: 1.2;
+  position: relative;
+  top: -5rpx;
+}
+
+.timer-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10rpx;
+  margin-bottom: 20rpx;
+}
+
+.time-option {
+  padding: 8rpx 16rpx;
+  background-color: #f0f0f0;
+  border-radius: 20rpx;
+  font-family: "PingFang SC", sans-serif;
+  font-size: 24rpx;
+}
+
+.time-option.selected {
+  background-color: #333;
+  color: #fff;
+}
+
+.meditation-btn {
+  background-color: #333;
+  color: #fff;
+  font-family: "PingFang SC", sans-serif;
+  font-size: 28rpx;
+  padding: 10rpx 20rpx;
+  border-radius: 30rpx;
+  margin-top: 10rpx;
+}
+
+/* 粒子动效区域 */
+.particle-box {
+  width: 45%;
+  background: linear-gradient(145deg, #ffffff, #f5f5f5);
+  border-radius: 50%;
+  aspect-ratio: 1/1;
+  position: relative;
+  box-shadow: 0 4rpx 15rpx rgba(0, 0, 0, 0.1), inset 0 1rpx 2rpx rgba(255, 255, 255, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  /* 确保在所有平台上粒子容器都是正圆形 */
+  min-width: 200rpx;
+  min-height: 200rpx;
+}
+
+.particle-center {
+  width: 40rpx;
+  height: 40rpx;
+  background: linear-gradient(145deg, #444, #222);
+  border-radius: 50%;
+  position: absolute;
+}
+
+.particle {
+  width: 20rpx;
+  height: 20rpx;
+  background: linear-gradient(145deg, #444, #222);
+  border-radius: 50%;
+  position: absolute;
+  opacity: 0;
+}
+
+.particle.rotating {
+  animation: rotate 10s linear infinite;
+}
+
+/* 涟漪效果 */
+.ripple-effect {
+  position: absolute;
+  width: 40rpx;
+  height: 40rpx;
+  background: transparent;
+  border: 4rpx solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10;
+  box-shadow: 0 0 10rpx rgba(255, 255, 255, 0.6);
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg) translateX(0) translateY(-100rpx);
+  }
+  to {
+    transform: rotate(360deg) translateX(0) translateY(-100rpx);
+  }
+}
+
+/* 冥想记录区域 */
+.journal-box {
+  width: 90%;
+  background-color: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+  box-sizing: border-box;
+}
+
+.journal-input {
+  width: 100%;
+  height: 200rpx;
+  font-family: "PingFang SC", sans-serif;
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.5;
+  padding: 20rpx;
+  box-sizing: border-box;
+  border: 1rpx solid #eee;
+  border-radius: 10rpx;
+  margin-bottom: 20rpx;
+  background-color: #fff;
+}
+
+.btn-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin: 20rpx 0;
+}
+
+.save-btn {
+  background-color: #333 !important;
+  color: #fff !important;
+  font-family: "PingFang SC", sans-serif !important;
+  font-size: 28rpx !important;
+  padding: 15rpx 30rpx !important;
+  border-radius: 30rpx !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  display: inline-block !important;
+  text-align: center !important;
+  line-height: 1.5 !important;
+  box-sizing: border-box !important;
+  min-height: 0 !important;
+  border: none !important;
+}
+
+button.save-btn::after {
+  border: none !important;
+  border-radius: 30rpx !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* 历史记录按钮 */

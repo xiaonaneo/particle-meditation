@@ -1,0 +1,473 @@
+import { formatTime } from '../../utils/util'
+
+// meditation.ts
+Component({
+  data: {
+    // 智慧箴言数组
+    wisdomList: [
+      "物质，只是一种观察世界的方式。",
+      "凡所有相，皆是虚妄。若见诸相非相，即见如来。",
+      "一切有为法，如梦幻泡影。如露亦如电，应作如是观。",
+      "江畔何人初见月？江月何年初照人？",
+      "不以物喜，不以己悲。",
+      "盖将自其变者而观之，则天地曾不能以一瞬；自其不变者而观之，则物与我皆无尽也。",
+      "念念不忘，必有回响。",
+      "所有的相遇都是久别重逢。",
+      "假如整个宇宙只有一个电子，你还会感到孤独吗？",
+      "一个杯子空了才会有用，不是吗？",
+      "一切都刚刚好。",
+      "只有由感官经验塑造出来的世界，没有绝对的真实世界。",
+      "有效果比有道理更重要。",
+      "每个人都已经具备使自己成功快乐的全部资源。",
+      "重复旧的行为，只会得到旧的结果。",
+      "在任何一个系统里，最灵活的部分便是最能影响大局的部分。",
+      "没有挫败，只有反馈信息。"
+    ],
+    currentWisdom: "", // 当前显示的箴言
+    
+    // 冥想计时相关
+    timeOptions: [
+      { label: "1分钟", value: 60 },
+      { label: "5分钟", value: 300 },
+      { label: "10分钟", value: 600 },
+      { label: "30分钟", value: 1800 },
+      { label: "60分钟", value: 3600 }
+    ],
+    selectedTimeIndex: 0, // 默认选择1分钟
+    remainingTime: 60, // 剩余时间（秒）
+    displayTime: "01:00", // 显示时间
+    isMeditating: false, // 是否正在冥想
+    timer: null as any, // 计时器
+    audioContext: null as any, // 音频上下文
+    dingAudio: null as any, // 发送音效上下文
+    
+    // 音频缓存
+    audioCache: {} as Record<string, any>,
+    
+    // 粒子动效相关
+    particles: [] as Array<{rotation: number, distance: number}>,
+    activeParticles: 0, // 当前活跃的粒子数量
+    showRipple: false, // 是否显示涟漪效果
+    rippleAnimation: null as any, // 涟漪动画
+    
+    // 冥想记录相关
+    journalContent: "", // 记录内容
+    journalHistory: [] as Array<{date: string, content: string, duration: number}> // 记录历史
+  },
+  
+  lifetimes: {
+    attached() {
+      // 设置音频播放选项，确保可以通过扬声器播放
+      wx.setInnerAudioOption({
+        obeyMuteSwitch: false, // 忽略系统静音开关
+        speakerOn: true, // 使用扬声器播放
+        success: () => {
+          console.log('音频播放选项设置成功');
+        },
+        fail: (err) => {
+          console.error('音频播放选项设置失败:', err);
+        }
+      });
+      
+      // 初始化随机箴言
+      this.setRandomWisdom();
+      
+      // 初始化粒子
+      this.initParticles();
+      
+      // 初始化音频上下文
+      this.initAudioContext();
+    },
+    
+    detached() {
+      // 组件销毁时释放资源
+      if (this.data.audioContext) {
+        console.log('销毁音频上下文');
+        this.data.audioContext.stop();
+        this.data.audioContext.destroy();
+      }
+      
+      // 清除计时器
+      if (this.data.timer) {
+        clearInterval(this.data.timer);
+        this.data.timer = null;
+      }
+    }
+  },
+  
+  methods: {
+    // 设置随机箴言
+    setRandomWisdom() {
+      const randomIndex = Math.floor(Math.random() * this.data.wisdomList.length);
+      this.setData({
+        currentWisdom: this.data.wisdomList[randomIndex]
+      });
+    },
+    
+    // 初始化粒子
+    initParticles() {
+      const particleCount = 8; // 粒子数量
+      const particles = [];
+      
+      for (let i = 0; i < particleCount; i++) {
+        const rotation = (360 / particleCount) * i;
+        const distance = 100; // 粒子距离中心的距离
+        
+        particles.push({
+          rotation,
+          distance
+        });
+      }
+      
+      this.setData({ particles });
+    },
+    
+    // 初始化音频上下文
+    initAudioContext() {
+      // 预加载所有音频文件
+      this.preloadAudios();
+    },
+    
+    // 预加载所有音频文件
+    preloadAudios() {
+      const audioFiles = {
+        meditation: '/assets/sounds/meditation.mp3',
+        ding: '/assets/sounds/ding.mp3'
+      };
+      
+      // 创建音频缓存
+      const audioCache: Record<string, any> = {};
+      
+      // 预加载冥想音频
+      const meditationAudio = wx.createInnerAudioContext();
+      meditationAudio.src = audioFiles.meditation;
+      meditationAudio.autoplay = false;
+      meditationAudio.obeyMuteSwitch = false; // 忽略系统静音开关
+      
+      // 添加事件监听
+      meditationAudio.onError((res) => {
+        console.error('冥想音频加载错误:', res.errMsg);
+      });
+      
+      meditationAudio.onCanplay(() => {
+        console.log('冥想音频预加载完成');
+      });
+      
+      // 预加载发送音效
+      const dingAudio = wx.createInnerAudioContext();
+      dingAudio.src = audioFiles.ding;
+      dingAudio.autoplay = false;
+      dingAudio.obeyMuteSwitch = false; // 忽略系统静音开关
+      
+      // 添加事件监听
+      dingAudio.onError((res) => {
+        console.error('发送音效加载错误:', res.errMsg);
+      });
+      
+      dingAudio.onCanplay(() => {
+        console.log('发送音效预加载完成');
+      });
+      
+      // 将音频实例添加到缓存中
+      audioCache.meditation = meditationAudio;
+      audioCache.ding = dingAudio;
+      
+      // 保存到数据中
+      this.setData({
+        audioContext: meditationAudio,
+        dingAudio: dingAudio,
+        audioCache: audioCache
+      });
+    },
+    
+    // 选择冥想时间
+    selectTime(e: any) {
+      const index = e.currentTarget.dataset.index;
+      const selectedTime = this.data.timeOptions[index].value;
+      
+      this.setData({
+        selectedTimeIndex: index,
+        remainingTime: selectedTime,
+        displayTime: this.formatTime(selectedTime)
+      });
+    },
+    
+    // 格式化时间显示
+    formatTime(seconds: number) {
+      const minutes = Math.floor(seconds / 60);
+      const remainingSeconds = seconds % 60;
+      
+      return `${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
+    },
+    
+    // 开始/结束冥想
+    toggleMeditation() {
+      if (this.data.isMeditating) {
+        // 结束冥想
+        this.endMeditation(false); // 手动结束冥想，不播放音效
+      } else {
+        // 开始冥想
+        this.startMeditation();
+      }
+    },
+    
+    // 开始冥想
+    startMeditation() {
+      // 播放开始音效
+      this.playAudio();
+      
+      // 设置冥想状态
+      this.setData({ isMeditating: true });
+      
+      // 启动计时器
+      this.data.timer = setInterval(() => {
+        let remainingTime = this.data.remainingTime - 1;
+        
+        if (remainingTime <= 0) {
+          // 时间到，结束冥想
+          this.endMeditation();
+          return;
+        }
+        
+        this.setData({
+          remainingTime,
+          displayTime: this.formatTime(remainingTime)
+        });
+      }, 1000);
+    },
+    
+    // 结束冥想
+    endMeditation(playSound: boolean = true) {
+      // 清除计时器
+      if (this.data.timer) {
+        clearInterval(this.data.timer);
+        this.data.timer = null;
+      }
+      
+      // 如果是手动结束冥想（playSound为false），立即停止音频播放
+      if (!playSound && this.data.audioContext) {
+        this.data.audioContext.stop();
+      }
+      // 播放结束音效，只有在playSound为true时才播放
+      else if (playSound) {
+        this.playAudio();
+      }
+      
+      // 设置冥想状态
+      this.setData({ isMeditating: false });
+      
+      // 重置时间
+      const selectedTime = this.data.timeOptions[this.data.selectedTimeIndex].value;
+      this.setData({
+        remainingTime: selectedTime,
+        displayTime: this.formatTime(selectedTime)
+      });
+    },
+    
+    // 播放音效
+    playAudio() {
+      // 检查音频上下文是否存在
+      if (!this.data.audioContext) {
+        console.error('音频上下文不存在，重新初始化');
+        this.initAudioContext();
+        
+        // 如果仍然不存在，则显示错误并返回
+        if (!this.data.audioContext) {
+          wx.showToast({
+            title: '音频初始化失败',
+            icon: 'none'
+          });
+          return;
+        }
+      }
+      
+      try {
+        // 停止当前播放
+        this.data.audioContext.stop();
+        
+        // 重新设置音频源，确保每次播放前都重新加载，使用绝对路径
+        this.data.audioContext.src = '/assets/sounds/meditation.mp3';
+        
+        console.log('开始播放音频');
+        // 重新播放
+        this.data.audioContext.play();
+        
+        // 12秒后停止
+        setTimeout(() => {
+          console.log('音频播放结束');
+          this.data.audioContext.stop();
+        }, 12000);
+      } catch (error) {
+        console.error('音频播放错误:', error);
+        wx.showToast({
+          title: '音频播放失败',
+          icon: 'none'
+        });
+      }
+    },
+    
+    // 更新冥想记录内容
+    updateJournalContent(e: any) {
+      console.log('输入内容:', e.detail.value); // 添加日志以检查输入值
+      this.setData({
+        journalContent: e.detail.value
+      });
+    },
+    
+    // 保存冥想记录
+    saveJournal() {
+      if (!this.data.journalContent.trim()) {
+        return;
+      }
+      
+      // 创建新记录
+      const newJournal = {
+        date: formatTime(new Date()),
+        content: this.data.journalContent,
+        duration: this.data.timeOptions[this.data.selectedTimeIndex].value
+      };
+      
+      // 添加到历史记录
+      const history = [...this.data.journalHistory, newJournal];
+      
+      // 更新数据
+      this.setData({
+        journalHistory: history,
+        journalContent: ''
+      });
+      
+      // 保存到本地存储
+      wx.setStorageSync('meditation_journal_history', JSON.stringify(history));
+      
+      // 播放发送音效
+      this.playDingSound();
+      
+      // 为粒子添加动效
+      this.animateParticles();
+    },
+    
+    // 为粒子添加动效
+    animateParticles() {
+      // 限制粒子数量不超过3个
+      const maxParticles = 3;
+      
+      // 清除之前的动效
+      if (this.data.activeParticles > 0) {
+        return; // 如果已经有活跃粒子，不再添加新的动效
+      }
+      
+      // 随机选择不超过3个粒子进行动画
+      const particleCount = Math.min(maxParticles, this.data.particles.length);
+      const activeIndices: number[] = [];
+      
+      // 随机选择粒子索引
+      while (activeIndices.length < particleCount) {
+        const randomIndex = Math.floor(Math.random() * this.data.particles.length);
+        if (!activeIndices.includes(randomIndex)) {
+          activeIndices.push(randomIndex);
+        }
+      }
+      
+      // 设置活跃粒子数量
+      this.setData({
+        activeParticles: particleCount
+      });
+      
+      // 为选中的粒子添加动画
+      activeIndices.forEach((index, i) => {
+        const particle = this.data.particles[index];
+        const animation = wx.createAnimation({
+          duration: 1000,
+          timingFunction: 'ease',
+        });
+        
+        // 粒子向外扩散然后回到原位
+        animation.opacity(1).scale(2, 2).step();
+        animation.opacity(0).scale(1, 1).step();
+        
+        // 应用动画
+        const animationKey = `particles[${index}].animation`;
+        const dataUpdate = {};
+        (dataUpdate as Record<string, any>)[animationKey] = animation.export();
+        this.setData(dataUpdate);
+        
+        // 动画结束后重置
+        setTimeout(() => {
+          if (i === activeIndices.length - 1) { // 最后一个粒子动画结束
+            this.setData({
+              activeParticles: 0
+            });
+          }
+        }, 2000);
+      });
+    },
+    
+    // 播放发送音效
+    playDingSound() {
+      // 创建一个新的音频上下文
+      const dingAudio = wx.createInnerAudioContext();
+      
+      // 设置音频源
+      dingAudio.src = '/assets/sounds/ding.mp3';
+      
+      // 添加事件监听
+      dingAudio.onError((res) => {
+        console.error('发送音效播放错误:', res.errMsg);
+      });
+      
+      // 播放音效
+      dingAudio.play();
+      
+      // 播放完成后销毁实例
+      dingAudio.onEnded(() => {
+        dingAudio.destroy();
+      });
+    },
+    
+    // 触摸开始事件
+    touchStart(e: any) {
+      if (this.data.isMeditating) return; // 冥想中不允许切换时间
+      
+      this.setData({
+        touchStartX: e.touches[0].clientX
+      });
+    },
+    
+    // 触摸移动事件
+    touchMove(e: any) {
+      if (this.data.isMeditating) return; // 冥想中不允许切换时间
+    },
+    
+    // 触摸结束事件
+    touchEnd(e: any) {
+      if (this.data.isMeditating) return; // 冥想中不允许切换时间
+      
+      const touchEndX = e.changedTouches[0].clientX;
+      const moveDistance = touchEndX - this.data.touchStartX;
+      
+      // 判断滑动方向和距离
+      if (Math.abs(moveDistance) > 30) { // 滑动距离超过30才触发
+        let newIndex = this.data.selectedTimeIndex;
+        
+        if (moveDistance < 0) { // 向左滑动，时间增加
+          newIndex = Math.min(this.data.timeOptions.length - 1, newIndex + 1);
+        } else { // 向右滑动，时间减少
+          newIndex = Math.max(0, newIndex - 1);
+        }
+        
+        // 更新选中的时间
+        if (newIndex !== this.data.selectedTimeIndex) {
+          const selectedTime = this.data.timeOptions[newIndex].value;
+          
+          this.setData({
+            selectedTimeIndex: newIndex,
+            remainingTime: selectedTime,
+            displayTime: this.formatTime(selectedTime)
+          });
+          
+          // 震动反馈已移除
+        }
+      }
+    }
+  }
+});

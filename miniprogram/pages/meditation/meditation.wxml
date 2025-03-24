@@ -1,0 +1,35 @@
+<!--meditation.wxml-->
+<navigation-bar title="粒子冥想" back="{{true}}" color="black" background="#FFF"></navigation-bar>
+<view class="container">
+  <!-- 智慧箴言区域 -->
+  <view class="wisdom-box">
+    <text class="wisdom-text">{{currentWisdom}}</text>
+  </view>
+
+  <!-- 冥想计时和粒子动效区域 -->
+  <view class="meditation-area">
+    <!-- 冥想计时区域 -->
+    <view class="timer-box" bindtouchstart="touchStart" bindtouchmove="touchMove" bindtouchend="touchEnd">
+      <text class="timer-text">{{displayTime}}</text>
+    </view>
+
+    <!-- 粒子动效区域 -->
+    <view class="particle-box">
+      <view class="particle-center" bindtap="toggleMeditation"></view>
+      <view wx:for="{{particles}}" wx:key="index" class="particle {{isMeditating ? 'rotating' : ''}}" style="transform: rotate({{item.rotation}}deg) translateX(0) translateY(-{{item.distance}}rpx); opacity: {{isMeditating ? 1 : 0}}" animation="{{item.animation}}"></view>
+      <!-- 涟漪效果 -->
+      <view wx:if="{{showRipple}}" class="ripple-effect" animation="{{rippleAnimation}}"></view>
+    </view>
+  </view>
+
+  <!-- 冥想记录区域 -->
+  <view class="journal-box">
+    <textarea class="journal-input" placeholder="允许一切发生..." value="{{journalContent}}" bindinput="updateJournalContent" maxlength="-1" confirm-type="done"></textarea>
+    <view class="btn-container">
+      <button class="save-btn" bindtap="saveJournal">发送给宇宙</button>
+    </view>
+  </view>
+
+  <!-- 添加音频组件 -->
+  <audio id="meditationSound"></audio>
+</view>
