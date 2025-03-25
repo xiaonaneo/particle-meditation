@@ -9,19 +9,38 @@ Component({
       "凡所有相，皆是虚妄。若见诸相非相，即见如来。",
       "一切有为法，如梦幻泡影。如露亦如电，应作如是观。",
       "江畔何人初见月？江月何年初照人？",
-      "不以物喜，不以己悲。",
       "盖将自其变者而观之，则天地曾不能以一瞬；自其不变者而观之，则物与我皆无尽也。",
       "念念不忘，必有回响。",
       "所有的相遇都是久别重逢。",
-      "假如整个宇宙只有一个电子，你还会感到孤独吗？",
-      "一个杯子空了才会有用，不是吗？",
+      "一个杯子必须空了才有用。",
       "一切都刚刚好。",
       "只有由感官经验塑造出来的世界，没有绝对的真实世界。",
       "有效果比有道理更重要。",
       "每个人都已经具备使自己成功快乐的全部资源。",
       "重复旧的行为，只会得到旧的结果。",
       "在任何一个系统里，最灵活的部分便是最能影响大局的部分。",
-      "没有挫败，只有反馈信息。"
+      "没有挫败，只有反馈信息。",
+      "观者即是被观之物。",
+      "世界是我们内心的投射。",
+      "真正的学习是从已知进入未知。",
+      "关系最有趣的部分，就在于它的不安全和无法掌控。",
+      "重点并不是不依赖，而是看到不依赖只是一种对抗依赖的反应。",
+      "害怕自己什么都不是，会助长心中的幻觉。",
+      "当自我消失时，爱才会出现。",
+      "思想是一种局限，一种从记忆中生出的反应。",
+      "自我认识就是在每个当下，发现自己的动机、欲求、思想和偏好。",
+      "你的使命早已存在于你内心，刻意去寻找只会阻碍它的成长。",
+      "当你批判别人的情绪时，其实就是在拒绝你自己内心的情绪。",
+      "大多数人认为自信源于表现完美，但真正的自信，来自于明白你的价值不取决于你的表现。",
+      "很多人以为平静就是永远不再烦躁。真正的平静，是能坦然面对自己的烦躁，而不是去排斥它。",
+      "如果你不敢展现真实的自己，就永远无法被真实地接纳。",
+      "生活没有完美，没有终点，也没有完成的时刻，只有不断的尝试和探索，生命本质就是游戏。",
+      "下次你感到焦虑时，留意一下，这其中有多少是被你压抑的兴奋感。",
+      "人们想要的不是你完美无缺，而是真实地和你建立连接。",
+      "下一次你感到麻木、抑郁时，仔细观察一下，这其中有多少是被你压抑的愤怒。",
+      "很多时候，我们为了避免被别人抛弃，反而先抛弃了真正的自己。",
+      "如果无法接纳某种情绪，那就试着接纳你对它的抵触。",
+      "总是试图分析情绪，会阻碍你真正感受到情绪带来的智慧。"
     ],
     currentWisdom: "", // 当前显示的箴言
     
@@ -33,9 +52,9 @@ Component({
       { label: "30分钟", value: 1800 },
       { label: "60分钟", value: 3600 }
     ],
-    selectedTimeIndex: 0, // 默认选择1分钟
-    remainingTime: 60, // 剩余时间（秒）
-    displayTime: "01:00", // 显示时间
+    selectedTimeIndex: 1, // 默认选择5分钟
+    remainingTime: 300, // 剩余时间（秒）
+    displayTime: "05:00", // 显示时间
     isMeditating: false, // 是否正在冥想
     timer: null as any, // 计时器
     audioContext: null as any, // 音频上下文
@@ -77,6 +96,9 @@ Component({
       
       // 初始化音频上下文
       this.initAudioContext();
+      
+      // 监听屏幕唤醒事件
+      wx.onAppShow(this.handleAppShow.bind(this));
     },
     
     detached() {
@@ -92,6 +114,9 @@ Component({
         clearInterval(this.data.timer);
         this.data.timer = null;
       }
+      
+      // 移除屏幕唤醒事件监听
+      wx.offAppShow(this.handleAppShow);
     }
   },
   
@@ -288,9 +313,22 @@ Component({
         // 重新设置音频源，确保每次播放前都重新加载，使用绝对路径
         this.data.audioContext.src = '/assets/sounds/meditation.mp3';
         
+        // 设置音频播放模式，确保在后台也能播放
+        this.data.audioContext.obeyMuteSwitch = false; // 忽略系统静音开关
+        
         console.log('开始播放音频');
         // 重新播放
         this.data.audioContext.play();
+        
+        // 监听播放错误
+        this.data.audioContext.onError((res: any) => {
+          console.error('音频播放出错:', res);
+          // 尝试重新初始化并播放
+          setTimeout(() => {
+            this.initAudioContext();
+            this.playAudio();
+          }, 1000);
+        });
         
         // 12秒后停止
         setTimeout(() => {
@@ -344,6 +382,9 @@ Component({
       
       // 为粒子添加动效
       this.animateParticles();
+      
+      // 显示涟漪效果
+      this.showRippleEffect();
     },
     
     // 为粒子添加动效
@@ -375,7 +416,6 @@ Component({
       
       // 为选中的粒子添加动画
       activeIndices.forEach((index, i) => {
-        const particle = this.data.particles[index];
         const animation = wx.createAnimation({
           duration: 1000,
           timingFunction: 'ease',
@@ -424,6 +464,31 @@ Component({
       });
     },
     
+    // 显示涟漪效果
+    showRippleEffect() {
+      // 创建涟漪动画
+      const animation = wx.createAnimation({
+        duration: 1700,
+        timingFunction: 'ease-out'
+      });
+      
+      // 从小到大，从不透明到透明的动画
+      animation.scale(15).opacity(0).step();
+      
+      // 设置涟漪效果为可见，并应用动画
+      this.setData({
+        showRipple: true,
+        rippleAnimation: animation.export()
+      });
+      
+      // 动画结束后隐藏涟漪效果
+      setTimeout(() => {
+        this.setData({
+          showRipple: false
+        });
+      }, 1700);
+    },
+    
     // 触摸开始事件
     touchStart(e: any) {
       if (this.data.isMeditating) return; // 冥想中不允许切换时间
@@ -434,7 +499,7 @@ Component({
     },
     
     // 触摸移动事件
-    touchMove(e: any) {
+    touchMove() {
       if (this.data.isMeditating) return; // 冥想中不允许切换时间
     },
     
@@ -466,6 +531,27 @@ Component({
           });
           
           // 震动反馈已移除
+        }
+      }
+    },
+    
+    // 处理屏幕唤醒事件
+    handleAppShow() {
+      console.log('屏幕唤醒，检查音频状态');
+      
+      // 如果正在冥想中，重新初始化音频上下文并恢复播放
+      if (this.data.isMeditating) {
+        // 检查音频上下文是否存在
+        if (!this.data.audioContext || this.data.audioContext.paused) {
+          console.log('音频已暂停或上下文不存在，重新初始化');
+          
+          // 重新初始化音频上下文
+          this.initAudioContext();
+          
+          // 恢复音频播放
+          setTimeout(() => {
+            this.playAudio();
+          }, 500); // 延迟500毫秒后恢复播放，确保音频上下文已初始化完成
         }
       }
     }

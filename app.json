@@ -1,4 +1,4 @@
 {
-  
+  "entryPagePath": "pages/meditation/meditation",
   "requiredBackgroundModes": ["audio"]
 }
