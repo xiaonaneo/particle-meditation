@@ -40,7 +40,11 @@ Component({
       "下一次你感到麻木、抑郁时，仔细观察一下，这其中有多少是被你压抑的愤怒。",
       "很多时候，我们为了避免被别人抛弃，反而先抛弃了真正的自己。",
       "如果无法接纳某种情绪，那就试着接纳你对它的抵触。",
-      "总是试图分析情绪，会阻碍你真正感受到情绪带来的智慧。"
+      "总是试图分析情绪，会阻碍你真正感受到情绪带来的智慧。",
+      "这无穷宇宙，谁能看得透，不知不觉中，你已经远走。",
+      "痛苦是一把钥匙。",
+      "允许一切发生。",
+      "月明星稀，乌鹊南飞。"
     ],
     currentWisdom: "", // 当前显示的箴言
     
@@ -88,6 +92,17 @@ Component({
         }
       });
       
+      // 设置屏幕常亮，防止手机自动锁屏
+      wx.setKeepScreenOn({
+        keepScreenOn: true,
+        success: () => {
+          console.log('屏幕常亮设置成功');
+        },
+        fail: (err) => {
+          console.error('屏幕常亮设置失败:', err);
+        }
+      });
+      
       // 初始化随机箴言
       this.setRandomWisdom();
       
@@ -117,6 +132,17 @@ Component({
       
       // 移除屏幕唤醒事件监听
       wx.offAppShow(this.handleAppShow);
+      
+      // 取消屏幕常亮设置
+      wx.setKeepScreenOn({
+        keepScreenOn: false,
+        success: () => {
+          console.log('已取消屏幕常亮设置');
+        },
+        fail: (err) => {
+          console.error('取消屏幕常亮设置失败:', err);
+        }
+      });
     }
   },
   
@@ -539,7 +565,12 @@ Component({
     handleAppShow() {
       console.log('屏幕唤醒，检查音频状态');
       
-      // 如果正在冥想中，重新初始化音频上下文并恢复播放
+      // 获取系统信息，检查设备平台
+      const systemInfo = wx.getSystemInfoSync();
+      const isIOS = systemInfo.platform === 'ios';
+      const isAndroid = systemInfo.platform === 'android';
+      
+      // 如果正在冥想中，重新初始化音频上下文
       if (this.data.isMeditating) {
         // 检查音频上下文是否存在
         if (!this.data.audioContext || this.data.audioContext.paused) {
@@ -548,10 +579,15 @@ Component({
           // 重新初始化音频上下文
           this.initAudioContext();
           
-          // 恢复音频播放
-          setTimeout(() => {
-            this.playAudio();
-          }, 500); // 延迟500毫秒后恢复播放，确保音频上下文已初始化完成
+          // 在非iOS设备上恢复音频播放
+          if (!isIOS) {
+            console.log(isAndroid ? '安卓设备，恢复音频播放' : '其他设备，恢复音频播放');
+            setTimeout(() => {
+              this.playAudio();
+            }, 500); // 延迟500毫秒后恢复播放，确保音频上下文已初始化完成
+          } else {
+            console.log('iOS设备，不自动恢复音频播放');
+          }
         }
       }
     }
