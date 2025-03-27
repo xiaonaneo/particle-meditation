@@ -58,7 +58,7 @@ Component({
     ],
     selectedTimeIndex: 1, // 默认选择5分钟
     remainingTime: 300, // 剩余时间（秒）
-    displayTime: "05:00", // 显示时间
+    displayTime: "5", // 显示时间
     isMeditating: false, // 是否正在冥想
     timer: null as any, // 计时器
     audioContext: null as any, // 音频上下文
@@ -245,17 +245,16 @@ Component({
     
     // 格式化时间显示
     formatTime(seconds: number) {
-      const minutes = Math.floor(seconds / 60);
-      const remainingSeconds = seconds % 60;
-      
-      return `${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
+      const minutes = Math.ceil(seconds / 60);
+      // 只显示分钟，不显示前导零
+      return `${minutes}`;
     },
     
     // 开始/结束冥想
     toggleMeditation() {
       if (this.data.isMeditating) {
         // 结束冥想
-        this.endMeditation(false); // 手动结束冥想，不播放音效
+        this.endMeditation(false, false); // 手动结束冥想，不播放音效，不是自然结束
       } else {
         // 开始冥想
         this.startMeditation();
@@ -275,8 +274,12 @@ Component({
         let remainingTime = this.data.remainingTime - 1;
         
         if (remainingTime <= 0) {
-          // 时间到，结束冥想
-          this.endMeditation();
+          // 时间到，结束冥想，自然结束，播放音效
+          this.setData({
+            remainingTime: 0,
+            displayTime: "0"
+          });
+          this.endMeditation(true, true);
           return;
         }
         
@@ -288,7 +291,7 @@ Component({
     },
     
     // 结束冥想
-    endMeditation(playSound: boolean = true) {
+    endMeditation(playSound: boolean = true, isNaturalEnd: boolean = true) {
       // 清除计时器
       if (this.data.timer) {
         clearInterval(this.data.timer);
@@ -307,12 +310,14 @@ Component({
       // 设置冥想状态
       this.setData({ isMeditating: false });
       
-      // 重置时间
-      const selectedTime = this.data.timeOptions[this.data.selectedTimeIndex].value;
-      this.setData({
-        remainingTime: selectedTime,
-        displayTime: this.formatTime(selectedTime)
-      });
+      // 只有在手动结束冥想时才重置时间，自然结束时保持显示为0
+      if (!isNaturalEnd) {
+        const selectedTime = this.data.timeOptions[this.data.selectedTimeIndex].value;
+        this.setData({
+          remainingTime: selectedTime,
+          displayTime: this.formatTime(selectedTime)
+        });
+      }
     },
     
     // 播放音效
@@ -333,6 +338,10 @@ Component({
       }
       
       try {
+        // 获取系统信息，检查设备平台
+        const systemInfo = wx.getSystemInfoSync();
+        const isIOS = systemInfo.platform === 'ios';
+        
         // 停止当前播放
         this.data.audioContext.stop();
         
@@ -341,6 +350,26 @@ Component({
         
         // 设置音频播放模式，确保在后台也能播放
         this.data.audioContext.obeyMuteSwitch = false; // 忽略系统静音开关
+        
+        // iOS设备音频质量优化
+        if (isIOS) {
+          console.log('iOS设备，应用高质量音频播放设置');
+          // 设置音频播放参数
+          this.data.audioContext.volume = 1.0; // 最大音量
+          
+          // 重新应用音频设置，确保高质量播放
+          wx.setInnerAudioOption({
+            obeyMuteSwitch: false,
+            speakerOn: true,
+            mixWithOther: false, // 不与其他音频混合，提高音质
+            success: () => {
+              console.log('iOS音频高质量播放设置成功');
+            },
+            fail: (err) => {
+              console.error('iOS音频高质量播放设置失败:', err);
+            }
+          });
+        }
         
         console.log('开始播放音频');
         // 重新播放
