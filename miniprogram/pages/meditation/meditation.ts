@@ -44,7 +44,10 @@ Component({
       "这无穷宇宙，谁能看得透，不知不觉中，你已经远走。",
       "痛苦是一把钥匙。",
       "允许一切发生。",
-      "月明星稀，乌鹊南飞。"
+      "月明星稀，乌鹊南飞。",
+      "锦瑟无端五十弦，一弦一柱思华年。 庄生晓梦迷蝴蝶，望帝春心托杜鹃。",
+      "它们穿行于这个世界，却不属于任何一个角落。",
+      "借我后天长成的先天， 借我变如不曾改变。"
     ],
     currentWisdom: "", // 当前显示的箴言
     
@@ -549,7 +552,8 @@ Component({
       if (this.data.isMeditating) return; // 冥想中不允许切换时间
       
       this.setData({
-        touchStartX: e.touches[0].clientX
+        touchStartX: e.touches[0].clientX,
+        touchStartY: e.touches[0].clientY
       });
     },
     
@@ -563,29 +567,58 @@ Component({
       if (this.data.isMeditating) return; // 冥想中不允许切换时间
       
       const touchEndX = e.changedTouches[0].clientX;
-      const moveDistance = touchEndX - this.data.touchStartX;
+      const touchEndY = e.changedTouches[0].clientY;
+      const moveDistanceX = touchEndX - this.data.touchStartX;
+      const moveDistanceY = touchEndY - this.data.touchStartY;
       
-      // 判断滑动方向和距离
-      if (Math.abs(moveDistance) > 30) { // 滑动距离超过30才触发
-        let newIndex = this.data.selectedTimeIndex;
-        
-        if (moveDistance < 0) { // 向左滑动，时间增加
-          newIndex = Math.min(this.data.timeOptions.length - 1, newIndex + 1);
-        } else { // 向右滑动，时间减少
-          newIndex = Math.max(0, newIndex - 1);
-        }
-        
-        // 更新选中的时间
-        if (newIndex !== this.data.selectedTimeIndex) {
-          const selectedTime = this.data.timeOptions[newIndex].value;
+      // 判断是水平滑动还是垂直滑动
+      if (Math.abs(moveDistanceX) > Math.abs(moveDistanceY)) {
+        // 水平滑动 - 保留原有的左右滑动逻辑
+        if (Math.abs(moveDistanceX) > 30) { // 滑动距离超过30才触发
+          let newIndex = this.data.selectedTimeIndex;
           
+          if (moveDistanceX < 0) { // 向左滑动，时间增加
+            newIndex = Math.min(this.data.timeOptions.length - 1, newIndex + 1);
+          } else { // 向右滑动，时间减少
+            newIndex = Math.max(0, newIndex - 1);
+          }
+          
+          // 更新选中的时间
+          if (newIndex !== this.data.selectedTimeIndex) {
+            const selectedTime = this.data.timeOptions[newIndex].value;
+            
+            this.setData({
+              selectedTimeIndex: newIndex,
+              remainingTime: selectedTime,
+              displayTime: this.formatTime(selectedTime)
+            });
+          }
+        }
+      } else {
+        // 垂直滑动 - 添加上下拨动功能，每次调整5分钟（300秒）
+        if (Math.abs(moveDistanceY) > 30) { // 滑动距离超过30才触发
+          let currentTime = this.data.remainingTime;
+          const adjustTime = 300; // 5分钟 = 300秒
+          
+          if (moveDistanceY > 0) { // 向下滑动，时间增加5分钟
+            currentTime += adjustTime;
+          } else { // 向上滑动，时间减少5分钟
+            currentTime = Math.max(60, currentTime - adjustTime); // 最小不低于1分钟
+          }
+          
+          // 更新时间显示
           this.setData({
-            selectedTimeIndex: newIndex,
-            remainingTime: selectedTime,
-            displayTime: this.formatTime(selectedTime)
+            remainingTime: currentTime,
+            displayTime: this.formatTime(currentTime)
           });
           
-          // 震动反馈已移除
+          // 更新选中的时间索引（如果与预设时间匹配）
+          const matchedIndex = this.data.timeOptions.findIndex(option => option.value === currentTime);
+          if (matchedIndex !== -1) {
+            this.setData({
+              selectedTimeIndex: matchedIndex
+            });
+          }
         }
       }
     },

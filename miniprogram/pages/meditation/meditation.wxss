@@ -66,6 +66,46 @@ page {
   overflow: hidden;
 }
 
+/* 方向提示线的基本样式 */
+.direction-hint {
+  position: absolute;
+  width: 20rpx;
+  height: 4rpx;
+  background-color: rgba(0, 0, 0, 0.15);
+  border-radius: 2rpx;
+  pointer-events: none; /* 确保不会干扰触摸事件 */
+}
+
+/* 上方提示线 - 旋转90度贴在圆形内边缘 */
+.hint-up {
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%) rotate(90deg);
+}
+
+/* 右侧提示线 - 旋转90度贴在圆形内边缘 */
+.hint-right {
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%) rotate(0deg);
+  width: 15rpx; /* 修改右侧提示线宽度为15rpx */
+}
+
+/* 下方提示线 - 旋转90度贴在圆形内边缘 */
+.hint-down {
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) rotate(90deg);
+}
+
+/* 左侧提示线 - 旋转90度贴在圆形内边缘 */
+.hint-left {
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%) rotate(0deg);
+  width: 15rpx; /* 修改左侧提示线宽度为15rpx */
+}
+
 .timer-text {
   font-family: "SF Pro Display", "SF Pro Text", -apple-system, sans-serif;
   font-size: 68rpx;

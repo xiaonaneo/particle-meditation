@@ -10,6 +10,11 @@
   <view class="meditation-area">
     <!-- 冥想计时区域 -->
     <view class="timer-box" bindtouchstart="touchStart" bindtouchmove="touchMove" bindtouchend="touchEnd">
+      <!-- 添加四个方向的提示线 -->
+      <view class="direction-hint hint-up"></view>
+      <view class="direction-hint hint-right"></view>
+      <view class="direction-hint hint-down"></view>
+      <view class="direction-hint hint-left"></view>
       <text class="timer-text">{{displayTime}}</text>
     </view>
 
