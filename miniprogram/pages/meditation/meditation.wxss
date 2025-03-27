@@ -213,67 +213,86 @@ page {
   }
 }
 
-/* 冥想记录区域 */
+/* 冥想记录区域 - 淡雅风格对话框 */
 .journal-box {
   width: 90%;
-  background-color: #fff;
-  border-radius: 20rpx;
-  padding: 30rpx;
+  background-color: #e8f4f8; /* 淡雅的浅蓝色气泡 */
+  border-radius: 20rpx; /* 保持圆角 */
+  padding: 25rpx;
   margin-bottom: 30rpx;
-  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05); /* 保持轻微的阴影 */
   box-sizing: border-box;
+  position: relative;
+}
+
+/* 添加对话框尾巴指示器 - 淡雅风格 */
+.journal-box::after {
+  content: "";
+  position: absolute;
+  bottom: -16rpx;
+  right: 40rpx; /* 保持位置 */
+  width: 0;
+  height: 0;
+  border-left: 16rpx solid transparent;
+  border-right: 16rpx solid transparent;
+  border-top: 20rpx solid #e8f4f8; /* 与气泡颜色一致 */
+  filter: drop-shadow(0 2rpx 2rpx rgba(0, 0, 0, 0.05)); /* 保持轻微的阴影 */
 }
 
 .journal-input {
   width: 100%;
-  height: 350rpx; /* 从400rpx减小到350rpx，使记录框面积稍微缩小 */
+  height: auto !important; /* 自适应高度 */
+  min-height: 180rpx; /* 减小最小高度 */
   font-family: "PingFang SC", sans-serif;
-  font-size: 28rpx;
+  font-size: 30rpx; /* 微信字体稍大一些 */
   color: #333;
   line-height: 1.5;
-  padding: 20rpx;
+  padding: 15rpx;
   box-sizing: border-box;
-  border: 1rpx solid #eee;
-  border-radius: 10rpx;
+  border: none; /* 移除边框 */
+  border-radius: 10rpx; /* 微信输入框圆角更小 */
   margin-bottom: 20rpx;
-  background-color: #fff;
+  background-color: rgba(255, 255, 255, 0.8); /* 半透明白色背景 */
 }
 
 .btn-container {
   width: 100%;
   display: flex;
-  justify-content: center;
-  margin: 50rpx 0 20rpx 0;
+  justify-content: flex-end; /* 将按钮放在右侧，更像聊天界面的发送按钮 */
+  margin: 20rpx 0 10rpx 0;
 }
 
 .save-btn {
-  background-color: #333 !important;
+  background-color: #7ba7c7 !important; /* 淡雅的蓝灰色按钮 */
   color: #fff !important;
   font-family: "PingFang SC", sans-serif !important;
   font-size: 28rpx !important;
-  padding: 15rpx 30rpx !important;
-  border-radius: 30rpx !important;
+  padding: 10rpx 20rpx !important;
+  border-radius: 8rpx !important; /* 保持圆角 */
   width: auto !important;
   height: auto !important;
   margin: 0 !important;
-  display: inline-block !important;
+  display: inline-flex !important; /* 使用flex布局 */
+  align-items: center !important; /* 垂直居中 */
+  justify-content: center !important; /* 水平居中 */
   text-align: center !important;
   line-height: 1.5 !important;
   box-sizing: border-box !important;
   min-height: 0 !important;
   border: none !important;
   transition: all 0.2s ease !important;
+  box-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.1) !important; /* 更轻微的阴影 */
 }
 
 .save-btn:active {
-  transform: scale(0.95) !important;
-  background-color: #555 !important;
-  box-shadow: inset 0 2rpx 5rpx rgba(0, 0, 0, 0.2) !important;
+  transform: scale(0.98) !important; /* 保持轻微缩放 */
+  background-color: #6a96b6 !important; /* 按下时的深一点的蓝灰色 */
+  box-shadow: inset 0 1rpx 3rpx rgba(0, 0, 0, 0.1) !important; /* 保持轻微的内阴影 */
 }
 
 button.save-btn::after {
   border: none !important;
-  border-radius: 30rpx !important;
+  border-radius: 8rpx !important; /* 与按钮圆角一致 */
   width: 100% !important;
   height: 100% !important;
 }

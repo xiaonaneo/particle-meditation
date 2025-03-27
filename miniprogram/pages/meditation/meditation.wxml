@@ -29,7 +29,7 @@
 
   <!-- 冥想记录区域 -->
   <view class="journal-box">
-    <textarea class="journal-input" placeholder="将你的思绪交给宇宙" value="{{journalContent}}" bindinput="updateJournalContent" maxlength="-1" confirm-type="done"></textarea>
+    <textarea class="journal-input" placeholder="写下你的感受~" value="{{journalContent}}" bindinput="updateJournalContent" maxlength="-1" confirm-type="done"></textarea>
     <view class="btn-container">
       <button class="save-btn" bindtap="saveJournal">发送给宇宙</button>
     </view>
