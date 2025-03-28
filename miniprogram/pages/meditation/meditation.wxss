@@ -13,6 +13,7 @@ page {
   padding: 20rpx;
   box-sizing: border-box;
   height: 100%;
+  background-color: #f8f8f8;
 }
 
 /* 智慧箴言区域 */
@@ -44,7 +45,7 @@ page {
   width: 90%;
   justify-content: space-between;
   margin-bottom: 20rpx;
-  margin-top: -265rpx;
+  margin-top: -290rpx;
   padding: 10rpx 0;
   background-color: #fff;
   border-radius: 20rpx;
@@ -225,7 +226,7 @@ page {
   border-radius: 20rpx; /* 圆角边框 */
   padding: 25rpx;
   margin-bottom: 30rpx;
-  margin-top: -250rpx;
+  margin-top: -280rpx;
   box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1); /* 加深阴影 */
   box-sizing: border-box;
   border: 1rpx solid #e0e0e0; /* 添加浅灰色边框 */
