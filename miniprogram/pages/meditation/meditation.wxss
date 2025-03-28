@@ -21,7 +21,7 @@ page {
   background-color: #fff;
   border-radius: 20rpx;
   padding: 40rpx 50rpx;
-  margin-top: 30rpx;
+  margin-top: 55rpx;
   margin-bottom: 30rpx;
   box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
   box-sizing: border-box;
@@ -43,9 +43,14 @@ page {
   display: flex;
   width: 90%;
   justify-content: space-between;
-  margin-bottom: 40rpx;
-  margin-top: 10rpx;
+  margin-bottom: 20rpx;
+  margin-top: -265rpx;
   padding: 10rpx 0;
+  background-color: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+  box-sizing: border-box;
 }
 
 /* 冥想计时区域 */
@@ -213,30 +218,17 @@ page {
   }
 }
 
-/* 冥想记录区域 - 淡雅风格对话框 */
+/* 冥想记录区域 - 矩形框 */
 .journal-box {
   width: 90%;
-  background-color: #e8f4f8; /* 淡雅的浅蓝色气泡 */
-  border-radius: 20rpx; /* 保持圆角 */
+  background-color: #f5f5f5; /* 浅灰色背景 */
+  border-radius: 20rpx; /* 圆角边框 */
   padding: 25rpx;
   margin-bottom: 30rpx;
-  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05); /* 保持轻微的阴影 */
+  margin-top: -250rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1); /* 加深阴影 */
   box-sizing: border-box;
-  position: relative;
-}
-
-/* 添加对话框尾巴指示器 - 淡雅风格 */
-.journal-box::after {
-  content: "";
-  position: absolute;
-  bottom: -16rpx;
-  right: 40rpx; /* 保持位置 */
-  width: 0;
-  height: 0;
-  border-left: 16rpx solid transparent;
-  border-right: 16rpx solid transparent;
-  border-top: 20rpx solid #e8f4f8; /* 与气泡颜色一致 */
-  filter: drop-shadow(0 2rpx 2rpx rgba(0, 0, 0, 0.05)); /* 保持轻微的阴影 */
+  border: 1rpx solid #e0e0e0; /* 添加浅灰色边框 */
 }
 
 .journal-input {
@@ -245,14 +237,14 @@ page {
   min-height: 180rpx; /* 减小最小高度 */
   font-family: "PingFang SC", sans-serif;
   font-size: 30rpx; /* 微信字体稍大一些 */
-  color: #333;
+  color: #444; /* 深灰色文字 */
   line-height: 1.5;
   padding: 15rpx;
   box-sizing: border-box;
-  border: none; /* 移除边框 */
+  border: 1rpx solid #e0e0e0; /* 添加浅灰色边框 */
   border-radius: 10rpx; /* 微信输入框圆角更小 */
   margin-bottom: 20rpx;
-  background-color: rgba(255, 255, 255, 0.8); /* 半透明白色背景 */
+  background-color: #fff; /* 纯白色背景 */
 }
 
 .btn-container {
