@@ -641,15 +641,8 @@ Component({
           // 重新初始化音频上下文
           this.initAudioContext();
           
-          // 在非iOS设备上恢复音频播放
-          if (!isIOS) {
-            console.log(isAndroid ? '安卓设备，恢复音频播放' : '其他设备，恢复音频播放');
-            setTimeout(() => {
-              this.playAudio();
-            }, 500); // 延迟500毫秒后恢复播放，确保音频上下文已初始化完成
-          } else {
-            console.log('iOS设备，不自动恢复音频播放');
-          }
+          // 不再自动播放音效，只初始化音频上下文
+          console.log('应用切回前台，不自动播放音效');
         }
       }
     }
