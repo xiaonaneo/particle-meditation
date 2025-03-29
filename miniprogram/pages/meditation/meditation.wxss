@@ -23,13 +23,13 @@ page {
   border-radius: 20rpx;
   padding: 40rpx 50rpx;
   margin-top: 55rpx;
-  margin-bottom: 30rpx;
-  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+  margin-bottom: 20rpx;
+  box-shadow: none;
   box-sizing: border-box;
 }
 
 .wisdom-text {
-  font-family: "PingFang SC", sans-serif;
+  font-family: "PingFang SC", "Roboto", "Helvetica Neue", "Noto Sans", sans-serif;
   font-size: 32rpx;
   color: #333;
   line-height: 1.8;
@@ -46,12 +46,14 @@ page {
   justify-content: space-between;
   margin-bottom: 20rpx;
   margin-top: -290rpx;
-  padding: 10rpx 0;
   background-color: #fff;
   border-radius: 20rpx;
   padding: 30rpx;
-  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+  box-shadow: none;
   box-sizing: border-box;
+  /* 添加安卓兼容性修复 */
+  position: relative;
+  z-index: 2;
 }
 
 /* 冥想计时区域 */
@@ -64,12 +66,18 @@ page {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  box-shadow: 0 4rpx 15rpx rgba(0, 0, 0, 0.1), inset 0 1rpx 2rpx rgba(255, 255, 255, 0.5);
+  box-shadow: none;
   padding: 30rpx;
   box-sizing: border-box;
   position: relative;
   touch-action: pan-x;
   overflow: hidden;
+  /* 添加安卓兼容性修复 */
+  min-width: 200rpx;
+  min-height: 200rpx;
+  /* 安卓特定修复 */
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
 }
 
 /* 方向提示线的基本样式 */
@@ -113,7 +121,7 @@ page {
 }
 
 .timer-text {
-  font-family: "SF Pro Display", "SF Pro Text", -apple-system, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Roboto", "Helvetica Neue", sans-serif;
   font-size: 68rpx;
   font-weight: 200;
   color: #333;
@@ -123,8 +131,15 @@ page {
   text-shadow: 0 1rpx 2rpx rgba(0, 0, 0, 0.1);
   margin: 0;
   line-height: 1.2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
   position: relative;
   top: 0;
+  /* 添加安卓兼容性修复 */
+  box-sizing: border-box;
+  padding: 0;
 }
 
 .timer-options {
@@ -139,7 +154,7 @@ page {
   padding: 8rpx 16rpx;
   background-color: #f0f0f0;
   border-radius: 20rpx;
-  font-family: "PingFang SC", sans-serif;
+  font-family: "PingFang SC", "Roboto", "Helvetica Neue", sans-serif;
   font-size: 24rpx;
 }
 
@@ -151,7 +166,7 @@ page {
 .meditation-btn {
   background-color: #333;
   color: #fff;
-  font-family: "PingFang SC", sans-serif;
+  font-family: "PingFang SC", "Roboto", "Helvetica Neue", sans-serif;
   font-size: 28rpx;
   padding: 10rpx 20rpx;
   border-radius: 30rpx;
@@ -165,7 +180,7 @@ page {
   border-radius: 50%;
   aspect-ratio: 1/1;
   position: relative;
-  box-shadow: 0 4rpx 15rpx rgba(0, 0, 0, 0.1), inset 0 1rpx 2rpx rgba(255, 255, 255, 0.5);
+  box-shadow: none;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -173,6 +188,9 @@ page {
   /* 确保在所有平台上粒子容器都是正圆形 */
   min-width: 200rpx;
   min-height: 200rpx;
+  /* 添加安卓兼容性修复 */
+  box-sizing: border-box;
+  padding: 0;
 }
 
 .particle-center {
@@ -222,27 +240,32 @@ page {
 /* 冥想记录区域 - 矩形框 */
 .journal-box {
   width: 90%;
-  background-color: #f5f5f5; /* 浅灰色背景 */
+  background-color: #f3f3f3; /* 浅灰色背景 */
   border-radius: 20rpx; /* 圆角边框 */
   padding: 25rpx;
   margin-bottom: 30rpx;
-  margin-top: -280rpx;
-  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1); /* 加深阴影 */
+  margin-top: -290rpx;
+  box-shadow: none;
   box-sizing: border-box;
-  border: 1rpx solid #e0e0e0; /* 添加浅灰色边框 */
+  border: 1rpx solid #f8f8f8; /* 修改边框颜色为#f8f8f8 */
+  /* 添加安卓兼容性修复 */
+  position: relative;
+  z-index: 1;
+  /* 安卓特定修复 */
+  -webkit-box-sizing: border-box;
 }
 
 .journal-input {
   width: 100%;
   height: auto !important; /* 自适应高度 */
   min-height: 180rpx; /* 减小最小高度 */
-  font-family: "PingFang SC", sans-serif;
+  font-family: "PingFang SC", "Roboto", "Helvetica Neue", "Noto Sans", sans-serif;
   font-size: 30rpx; /* 微信字体稍大一些 */
   color: #444; /* 深灰色文字 */
   line-height: 1.5;
   padding: 15rpx;
   box-sizing: border-box;
-  border: 1rpx solid #e0e0e0; /* 添加浅灰色边框 */
+  border: 1rpx solid #f8f8f8; /* 修改边框颜色为#f8f8f8 */
   border-radius: 10rpx; /* 微信输入框圆角更小 */
   margin-bottom: 20rpx;
   background-color: #fff; /* 纯白色背景 */
@@ -256,9 +279,9 @@ page {
 }
 
 .save-btn {
-  background-color: #7ba7c7 !important; /* 淡雅的蓝灰色按钮 */
+  background-color: #b3e0ff !important; /* 淡蓝色按钮 */
   color: #fff !important;
-  font-family: "PingFang SC", sans-serif !important;
+  font-family: "PingFang SC", "Roboto", "Helvetica Neue", sans-serif !important;
   font-size: 28rpx !important;
   padding: 10rpx 20rpx !important;
   border-radius: 8rpx !important; /* 保持圆角 */
@@ -274,7 +297,6 @@ page {
   min-height: 0 !important;
   border: none !important;
   transition: all 0.2s ease !important;
-  box-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.1) !important; /* 更轻微的阴影 */
 }
 
 .save-btn:active {

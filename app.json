@@ -1,4 +1,8 @@
 {
   "entryPagePath": "pages/meditation/meditation",
-  "requiredBackgroundModes": ["audio"]
+  "requiredBackgroundModes": ["audio"],
+  "renderer": "skyline",
+  "skyline": {
+    "disableABTest": true
+  }
 }

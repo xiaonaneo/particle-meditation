@@ -1,4 +1,17 @@
 /**app.wxss**/
+/* 自定义字体定义 */
+@font-face {
+  font-family: 'MyCustomFont';
+  src: url('/assets/fonts/myfont.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* 应用字体的样式类 */
+.text {
+  font-family: -apple-system, BlinkMacSystemFont, 'MyCustomFont', sans-serif;
+}
+
 .container {
   height: 100%;
   display: flex;
@@ -7,4 +20,4 @@
   justify-content: space-between;
   padding: 200rpx 0;
   box-sizing: border-box;
-} 
+}
