@@ -21,7 +21,7 @@ Component({
       "在任何一个系统里，最灵活的部分便是最能影响大局的部分。",
       "没有挫败，只有反馈信息。",
       "观者即是被观之物。",
-      "世界是我们内心的投射。",
+      "世界是我们内部的投射。",
       "真正的学习是从已知进入未知。",
       "关系最有趣的部分，就在于它的不安全和无法掌控。",
       "重点并不是不依赖，而是看到不依赖只是一种对抗依赖的反应。",
@@ -423,8 +423,8 @@ Component({
         duration: this.data.timeOptions[this.data.selectedTimeIndex].value
       };
       
-      // 添加到历史记录
-      const history = [...this.data.journalHistory, newJournal];
+      // 添加到历史记录 - 不使用展开运算符
+      const history = this.data.journalHistory.concat([newJournal]);
       
       // 更新数据
       this.setData({
@@ -628,9 +628,6 @@ Component({
       console.log('屏幕唤醒，检查音频状态');
       
       // 获取系统信息，检查设备平台
-      const systemInfo = wx.getSystemInfoSync();
-      const isIOS = systemInfo.platform === 'ios';
-      const isAndroid = systemInfo.platform === 'android';
       
       // 如果正在冥想中，重新初始化音频上下文
       if (this.data.isMeditating) {
