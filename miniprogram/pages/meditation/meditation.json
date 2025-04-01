@@ -1,4 +1,6 @@
 {
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "粒子冥想",
   "usingComponents": {
     "navigation-bar": "/components/navigation-bar/navigation-bar"
   }

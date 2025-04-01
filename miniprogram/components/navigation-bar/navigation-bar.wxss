@@ -1,10 +1,35 @@
 .weui-navigation-bar {
   --weui-FG-0:rgba(0,0,0,.9);
-  --height: 44px;
+  --height: 55px;
   --left: 16px;
 }
 .weui-navigation-bar .android {
   --height: 48px;
+}
+
+.weui-navigation-bar__inner.android .weui-navigation-bar__center {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(calc(-50% + 15px));
+  margin: 0 auto;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* 在安卓设备上隐藏左侧和右侧区域，只显示标题 */
+.weui-navigation-bar__inner.android .weui-navigation-bar__left,
+.weui-navigation-bar__inner.android .weui-navigation-bar__right {
+  display: none;
+}
+
+.weui-navigation-bar__inner.ios .weui-navigation-bar__center {
+  transform: translateY(-5rpx);
+}
+
+.weui-navigation-bar__inner.ios .weui-navigation-bar__left {
+  transform: translateY(20rpx);
 }
 
 .weui-navigation-bar {
@@ -68,6 +93,14 @@
   font-weight: bold;
   flex: 1;
   height: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-sizing: border-box;
+  margin: 0 auto;
+  max-width: 60%;
+  left: 0;
+  right: 0;
 }
 
 .weui-navigation-bar__loading {
