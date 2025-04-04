@@ -24,8 +24,20 @@
   display: none;
 }
 
+/* 在iOS设备上隐藏左侧和右侧区域，只显示标题 */
+.weui-navigation-bar__inner.ios .weui-navigation-bar__left,
+.weui-navigation-bar__inner.ios .weui-navigation-bar__right {
+  display: none;
+}
+
 .weui-navigation-bar__inner.ios .weui-navigation-bar__center {
   transform: translateY(-5rpx);
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
 }
 
 .weui-navigation-bar__inner.ios .weui-navigation-bar__left {
