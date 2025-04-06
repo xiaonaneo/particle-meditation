@@ -139,7 +139,7 @@ page {
 
 .timer-text {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Roboto", "Helvetica Neue", sans-serif;
-  font-size: 68rpx;
+  font-size: 60rpx;
   font-weight: 200;
   color: #333;
   text-align: center;
