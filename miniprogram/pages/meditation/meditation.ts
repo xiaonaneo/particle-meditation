@@ -48,7 +48,8 @@ Component({
       "锦瑟无端五十弦，一弦一柱思华年。 庄生晓梦迷蝴蝶，望帝春心托杜鹃。",
       "它们穿行于这个世界，却不属于任何一个角落。",
       "借我后天长成的先天， 借我变如不曾改变。",
-      "想一想，问自己，莫打听。"
+      "想一想，问自己，莫打听。",
+      "千江有水千江月，万里无云万里天。​"
     ],
     currentWisdom: "", // 当前显示的箴言
     
@@ -96,6 +97,12 @@ Component({
         }
       });
       
+      // 启用分享按钮
+      wx.showShareMenu({
+        withShareTicket: true,
+        menus: ['shareAppMessage', 'shareTimeline']
+      });
+      
       // 设置屏幕常亮，防止手机自动锁屏
       wx.setKeepScreenOn({
         keepScreenOn: true,
@@ -135,7 +142,7 @@ Component({
       }
       
       // 移除屏幕唤醒事件监听
-      wx.offAppShow(this.handleAppShow);
+      wx.offAppShow(this.handleAppShow.bind(this));
       
       // 取消屏幕常亮设置
       wx.setKeepScreenOn({
@@ -149,6 +156,8 @@ Component({
       });
     }
   },
+  
+
   
   methods: {
     // 设置随机箴言
