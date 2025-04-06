@@ -157,6 +157,7 @@ page {
   /* 添加安卓兼容性修复 */
   box-sizing: border-box;
   padding: 0;
+  vertical-align: middle;
 }
 
 .timer-options {

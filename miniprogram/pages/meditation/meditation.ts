@@ -23,7 +23,7 @@ Component({
       "观者即是被观之物。",
       "世界是我们内部的投射。",
       "真正的学习是从已知进入未知。",
-      "关系最有趣的部分，就在于它的不安全和无法掌控。",
+      "关系最有趣的部分，在于它的不安全和无法掌控。",
       "重点并不是不依赖，而是看到不依赖只是一种对抗依赖的反应。",
       "害怕自己什么都不是，会助长心中的幻觉。",
       "当自我消失时，爱才会出现。",
@@ -63,7 +63,7 @@ Component({
     ],
     selectedTimeIndex: 1, // 默认选择5分钟
     remainingTime: 300, // 剩余时间（秒）
-    displayTime: "5", // 显示时间
+    displayTime: "05 00", // 显示时间
     isMeditating: false, // 是否正在冥想
     timer: null as any, // 计时器
     audioContext: null as any, // 音频上下文
@@ -122,6 +122,11 @@ Component({
       
       // 初始化音频上下文
       this.initAudioContext();
+      
+      // 初始化时间显示格式
+      this.setData({
+        displayTime: this.formatTime(this.data.remainingTime)
+      });
       
       // 监听屏幕唤醒事件
       wx.onAppShow(this.handleAppShow.bind(this));
@@ -258,9 +263,10 @@ Component({
     
     // 格式化时间显示
     formatTime(seconds: number) {
-      const minutes = Math.ceil(seconds / 60);
-      // 只显示分钟，不显示前导零
-      return `${minutes}`;
+      const minutes = Math.floor(seconds / 60);
+      const remainingSeconds = seconds % 60;
+      // 显示为'00 00'格式，去掉冒号但保留间隙，分钟也使用两位数
+      return `${minutes.toString().padStart(2, '0')} ${remainingSeconds.toString().padStart(2, '0')}`;
     },
     
     // 开始/结束冥想
