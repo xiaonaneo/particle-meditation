@@ -297,7 +297,7 @@ page {
 }
 
 .save-btn {
-  background-color: #87CEEB !important; /* 修改为天蓝色按钮 */
+  background-color: #dedefc !important; /* 修改为指定颜色 */
   color: #fff !important;
   font-family: "PingFang SC", "Roboto", "Helvetica Neue", sans-serif !important;
   font-size: 28rpx !important;
@@ -319,7 +319,7 @@ page {
 
 .save-btn:active {
   transform: scale(0.98) !important; /* 保持轻微缩放 */
-  background-color: #6CA6CD !important; /* 按下时的深一点的蓝色 */
+  background-color: #6B8E6B !important; /* 按下时的深一点的森林绿色 */
   box-shadow: inset 0 1rpx 3rpx rgba(0, 0, 0, 0.1) !important; /* 保持轻微的内阴影 */
 }
 
