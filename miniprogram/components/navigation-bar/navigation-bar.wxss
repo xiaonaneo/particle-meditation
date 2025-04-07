@@ -31,7 +31,7 @@
 }
 
 .weui-navigation-bar__inner.ios .weui-navigation-bar__center {
-  transform: translateY(-5rpx);
+  transform: translateY(-8rpx);
   position: absolute;
   left: 0;
   right: 0;
