@@ -55,13 +55,17 @@ Component({
     
     // 冥想计时相关
     timeOptions: [
-      { label: "1分钟", value: 60 },
       { label: "5分钟", value: 300 },
       { label: "10分钟", value: 600 },
+      { label: "15分钟", value: 900 },
+      { label: "20分钟", value: 1200 },
       { label: "30分钟", value: 1800 },
-      { label: "60分钟", value: 3600 }
+      { label: "45分钟", value: 2700 },
+      { label: "60分钟", value: 3600 },
+      { label: "90分钟", value: 5400 },
+      { label: "120分钟", value: 7200 }
     ],
-    selectedTimeIndex: 1, // 默认选择5分钟
+    selectedTimeIndex: 0, // 默认选择5分钟
     remainingTime: 300, // 剩余时间（秒）
     displayTime: "05 00", // 显示时间
     isMeditating: false, // 是否正在冥想
