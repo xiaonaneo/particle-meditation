@@ -258,7 +258,7 @@ page {
 /* 冥想记录区域 - 矩形框 */
 .journal-box {
   width: 90%;
-  background-color: #f3f3f3; /* 浅灰色背景 */
+  background-color: #ebebeb; /* 浅灰色背景 */
   border-radius: 20rpx; /* 圆角边框 */
   padding: 25rpx;
   margin-bottom: 30rpx;
@@ -297,7 +297,7 @@ page {
 }
 
 .save-btn {
-  background-color: #dedefc !important; /* 修改为指定颜色 */
+  background-color: #363636 !important; /* 修改为指定颜色 */
   color: #fff !important;
   font-family: "PingFang SC", "Roboto", "Helvetica Neue", sans-serif !important;
   font-size: 28rpx !important;
@@ -319,7 +319,7 @@ page {
 
 .save-btn:active {
   transform: scale(0.98) !important; /* 保持轻微缩放 */
-  background-color: #6B8E6B !important; /* 按下时的深一点的森林绿色 */
+  background-color: #222222 !important; /* 按下时的更深一点的灰色 */
   box-shadow: inset 0 1rpx 3rpx rgba(0, 0, 0, 0.1) !important; /* 保持轻微的内阴影 */
 }
 
