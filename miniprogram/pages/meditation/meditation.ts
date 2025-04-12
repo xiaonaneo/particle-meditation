@@ -616,8 +616,8 @@ Component({
     touchMove(e: { preventDefault: () => void; }) {
       if (this.data.isMeditating) return; // 冥想中不允许切换时间
       
-      // 阻止垂直滑动事件
-      e.preventDefault();
+      // 不再阻止垂直滑动事件，允许垂直滑动来设置最大/最小时长
+      // e.preventDefault();
     },
     
     // 触摸结束事件
@@ -625,10 +625,13 @@ Component({
       if (this.data.isMeditating) return; // 冥想中不允许切换时间
       
       const touchEndX = e.changedTouches[0].clientX;
+      const touchEndY = e.changedTouches[0].clientY;
       const moveDistanceX = touchEndX - this.data.touchStartX;
+      const moveDistanceY = touchEndY - this.data.touchStartY;
       
-      // 只保留水平滑动逻辑
-      if (Math.abs(moveDistanceX) > 30) { // 滑动距离超过30才触发
+      // 判断是水平滑动还是垂直滑动
+      if (Math.abs(moveDistanceX) > Math.abs(moveDistanceY) && Math.abs(moveDistanceX) > 30) {
+        // 水平滑动逻辑
         let newIndex = this.data.selectedTimeIndex;
         
         if (moveDistanceX < 0) { // 向左滑动，时间增加
@@ -645,6 +648,27 @@ Component({
             selectedTimeIndex: newIndex,
             remainingTime: selectedTime,
             displayTime: this.formatTime(selectedTime)
+          });
+        }
+      } else if (Math.abs(moveDistanceY) > Math.abs(moveDistanceX) && Math.abs(moveDistanceY) > 30) {
+        // 垂直滑动逻辑
+        if (moveDistanceY < 0) { // 向上拨动，显示最小冥想时长
+          const minTimeIndex = 0;
+          const minTime = this.data.timeOptions[minTimeIndex].value;
+          
+          this.setData({
+            selectedTimeIndex: minTimeIndex,
+            remainingTime: minTime,
+            displayTime: this.formatTime(minTime)
+          });
+        } else { // 向下拨动，显示最大冥想时长
+          const maxTimeIndex = this.data.timeOptions.length - 1;
+          const maxTime = this.data.timeOptions[maxTimeIndex].value;
+          
+          this.setData({
+            selectedTimeIndex: maxTimeIndex,
+            remainingTime: maxTime,
+            displayTime: this.formatTime(maxTime)
           });
         }
       }

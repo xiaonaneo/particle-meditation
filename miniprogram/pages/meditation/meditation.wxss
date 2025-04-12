@@ -76,7 +76,7 @@ page {
 /* 冥想计时区域 */
 .timer-box {
   width: 45%;
-  background: linear-gradient(145deg, #ffffff, #f5f5f5);
+  background: #f8f8f8;
   border-radius: 50%;
   aspect-ratio: 1/1;
   display: flex;
@@ -97,44 +97,52 @@ page {
   -webkit-box-direction: normal;
 }
 
-/* 方向提示线的基本样式 */
+/* 方向提示三角形的基本样式 */
 .direction-hint {
   position: absolute;
-  width: 20rpx;
-  height: 4rpx;
-  background-color: rgba(0, 0, 0, 0.15);
-  border-radius: 2rpx;
+  width: 0;
+  height: 0;
   pointer-events: none; /* 确保不会干扰触摸事件 */
 }
 
-/* 上方提示线 - 旋转90度贴在圆形内边缘 */
+/* 上方三角形箭头 */
 .hint-up {
-  top: 0;
+  top: 10rpx;
   left: 50%;
-  transform: translateX(-50%) rotate(90deg);
+  transform: translateX(-50%);
+  border-left: 8rpx solid transparent;
+  border-right: 8rpx solid transparent;
+  border-bottom: 12rpx solid rgba(0, 0, 0, 0.15);
 }
 
-/* 右侧提示线 - 旋转90度贴在圆形内边缘 */
+/* 右侧三角形箭头 */
 .hint-right {
-  right: 0;
+  right: 10rpx;
   top: 50%;
-  transform: translateY(-50%) rotate(0deg);
-  width: 15rpx; /* 修改右侧提示线宽度为15rpx */
+  transform: translateY(-50%);
+  border-top: 8rpx solid transparent;
+  border-bottom: 8rpx solid transparent;
+  border-left: 12rpx solid rgba(0, 0, 0, 0.15);
 }
 
-/* 下方提示线 - 旋转90度贴在圆形内边缘 */
+/* 下方三角形箭头 */
 .hint-down {
-  bottom: 0;
+  bottom: 10rpx;
   left: 50%;
-  transform: translateX(-50%) rotate(90deg);
+  transform: translateX(-50%);
+  border-left: 8rpx solid transparent;
+  border-right: 8rpx solid transparent;
+  border-top: 12rpx solid rgba(0, 0, 0, 0.15);
 }
 
-/* 左侧提示线 - 旋转90度贴在圆形内边缘 */
+/* 左侧三角形箭头 */
 .hint-left {
-  left: 0;
+  left: 10rpx;
   top: 50%;
-  transform: translateY(-50%) rotate(0deg);
-  width: 15rpx; /* 修改左侧提示线宽度为15rpx */
+  transform: translateY(-50%);
+  border-top: 8rpx solid transparent;
+  border-bottom: 8rpx solid transparent;
+  border-right: 12rpx solid rgba(0, 0, 0, 0.15);
 }
 
 .timer-text {
@@ -194,7 +202,7 @@ page {
 /* 粒子动效区域 */
 .particle-box {
   width: 45%;
-  background: linear-gradient(145deg, #ffffff, #f5f5f5);
+  background: #f8f8f8;
   border-radius: 50%;
   aspect-ratio: 1/1;
   position: relative;
@@ -212,8 +220,8 @@ page {
 }
 
 .particle-center {
-  width: 40rpx;
-  height: 40rpx;
+  width: 45rpx;
+  height: 45rpx;
   background: linear-gradient(145deg, #444, #222);
   border-radius: 50%;
   position: absolute;
