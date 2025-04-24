@@ -147,7 +147,7 @@ page {
 
 .timer-text {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Roboto", "Helvetica Neue", sans-serif;
-  font-size: 60rpx;
+  font-size: 54rpx;
   font-weight: 200;
   color: #333;
   text-align: center;
@@ -220,8 +220,8 @@ page {
 }
 
 .particle-center {
-  width: 45rpx;
-  height: 45rpx;
+  width: 43rpx;
+  height: 43rpx;
   background: linear-gradient(145deg, #444, #222);
   border-radius: 50%;
   position: absolute;
