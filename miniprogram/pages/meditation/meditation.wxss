@@ -286,9 +286,11 @@ page {
   height: auto !important; /* 自适应高度 */
   min-height: 180rpx; /* 减小最小高度 */
   font-family: "PingFang SC", "Roboto", "Helvetica Neue", "Noto Sans", sans-serif;
-  font-size: 30rpx; /* 微信字体稍大一些 */
+  font-size: 28rpx; /* 为完整显示占位提示保留足够宽度 */
   color: #444; /* 深灰色文字 */
   line-height: 1.5;
+  white-space: normal;
+  word-break: break-all;
   padding: 15rpx;
   box-sizing: border-box;
   border: 1rpx solid #f8f8f8; /* 修改边框颜色为#f8f8f8 */
