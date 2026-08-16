@@ -3,7 +3,7 @@
 <view class="container">
   <view class="history-list">
     <view class="empty-history">
-      <text>冥想记录阅后即焚，不保留历史记录</text>
+      <text>冥想记录不保留历史内容</text>
     </view>
   </view>
 </view>
