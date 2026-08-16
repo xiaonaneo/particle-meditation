@@ -1,5 +1,3 @@
-import { formatTime } from '../../utils/util'
-
 // meditation.ts
 Component({
   data: {
@@ -117,8 +115,7 @@ Component({
     rippleAnimation: null as any, // 涟漪动画
     
     // 冥想记录相关
-    journalContent: "", // 记录内容
-    journalHistory: [] as Array<{date: string, content: string, duration: number}> // 记录历史
+    journalContent: "" // 记录内容，仅在当前页面临时存在
   },
   
   lifetimes: {
@@ -465,36 +462,21 @@ Component({
     
     // 更新冥想记录内容
     updateJournalContent(e: any) {
-      console.log('输入内容:', e.detail.value); // 添加日志以检查输入值
       this.setData({
         journalContent: e.detail.value
       });
     },
     
-    // 保存冥想记录
-    saveJournal() {
+    // 发送冥想记录，发送后立即清除内容
+    sendJournal() {
       if (!this.data.journalContent.trim()) {
         return;
       }
       
-      // 创建新记录
-      const newJournal = {
-        date: formatTime(new Date()),
-        content: this.data.journalContent,
-        duration: this.data.timeOptions[this.data.selectedTimeIndex].value
-      };
-      
-      // 添加到历史记录 - 不使用展开运算符
-      const history = this.data.journalHistory.concat([newJournal]);
-      
-      // 更新数据
+      // 不保存到本地，发送后清除当前页面中的内容
       this.setData({
-        journalHistory: history,
         journalContent: ''
       });
-      
-      // 保存到本地存储
-      wx.setStorageSync('meditation_journal_history', JSON.stringify(history));
       
       // 播放发送音效
       this.playDingSound();
