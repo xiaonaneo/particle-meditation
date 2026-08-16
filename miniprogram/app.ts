@@ -9,9 +9,8 @@ App<IAppOption>({
 
     // 登录
     wx.login({
-      success: res => {
-        console.log(res.code)
-        // 发送 res.code 到后台换取 openId, sessionKey, unionId
+      success: () => {
+        // 当前仅完成登录授权，不在客户端记录或处理临时凭证
       },
     })
   },

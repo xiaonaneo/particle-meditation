@@ -1,0 +1,9 @@
+# macOS metadata
+.DS_Store
+
+# WeChat Developer Tools local configuration
+project.private.config.json
+
+# Dependencies and generated output
+node_modules/
+miniprogram_npm/
